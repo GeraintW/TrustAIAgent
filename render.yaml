@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: trustai-agui-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Assumes agui_server.py exposes an ASGI app named `app` (FastAPI/Starlette).
+    # Adjust the module:attribute pair if yours differs.
+    startCommand: uvicorn agui_server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      # sync: false means "prompt me in the dashboard" — the value is never
+      # committed and never appears in this file.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # Supplied by Render from the database declared below. Its presence is
+      # what switches the order store from memory to Postgres.
+      - key: DATABASE_URL
+        fromDatabase:
+          name: trustai-agent-db
+          property: connectionString
+
+databases:
+  - name: trustai-agent-db
+    plan: free
+    databaseName: acme
+    user: acme

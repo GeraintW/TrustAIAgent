@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+anthropic
+ag-ui-protocol
+sse-starlette
+psycopg[binary]

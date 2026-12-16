@@ -1,0 +1,6 @@
+# Test-only dependencies. Deliberately NOT in requirements.txt — Render installs
+# that file, and the deployed service has no business carrying a test runner.
+-r requirements.txt
+pytest
+pytest-asyncio
+httpx
